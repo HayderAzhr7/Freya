@@ -1,0 +1,6 @@
+{
+  "name": "Freya — مرشدك المواطن العراقي الأول",
+  "description": "منصة ذكاء اصطناعي متكاملة لمساعدة المواطن العراقي في المعاملات الحكومية والقوانين، ومساعدة طلاب المدارس في المناهج الدراسية باللغة العربية.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

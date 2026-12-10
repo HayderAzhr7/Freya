@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arabic: "Cairo", system-ui, -apple-system, sans-serif;
+    --font-brand: "Outfit", "Cairo", system-ui, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-arabic);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-arabic);
+    background-color: #f8fcff;
+    color: #0f172a;
+  }
+
+  html.dark body {
+    background-color: #06101f;
+    color: #f1f5f9;
+  }
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+/* Luminous bright white neon glow (static cached layer for 60fps performance) */
+.neon-white-title {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.98),
+    0 0 26px rgba(255, 255, 255, 0.85),
+    0 0 48px rgba(186, 230, 253, 0.85),
+    0 4px 18px rgba(2, 132, 199, 0.3);
+}
+
+.neon-white-subtitle {
+  color: #ffffff;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 20px rgba(255, 255, 255, 0.78),
+    0 2px 14px rgba(2, 132, 199, 0.25);
+}
+
+/* Calm sky-blue to white atmospheric gradient (Light Mode) */
+.freya-sky-gradient {
+  background: linear-gradient(
+    180deg,
+    #0284c7 0%,
+    #0ea5e9 28%,
+    #38bdf8 54%,
+    #bae6fd 78%,
+    #f0f9ff 92%,
+    #ffffff 100%
+  );
+}
+
+html.dark .freya-sky-gradient {
+  background: linear-gradient(
+    180deg,
+    #040d1c 0%,
+    #081b34 32%,
+    #0c2a4d 60%,
+    #091b34 84%,
+    #06101f 100%
+  );
+}
+
+/* Comfortable workspace gradient */
+.freya-workspace-bg {
+  background: linear-gradient(180deg, #eff8ff 0%, #f8fcff 45%, #ffffff 100%);
+}
+
+html.dark .freya-workspace-bg {
+  background: linear-gradient(180deg, #06101f 0%, #09172b 50%, #0c1f38 100%);
+}
+
+/* Pure GPU compositor-only animations (transform only = 0 layout/paint cost) */
+@keyframes freyaSlideX {
+  0% {
+    transform: translate3d(-35%, 0, 0);
+  }
+  100% {
+    transform: translate3d(135%, 0, 0);
+  }
+}
+
+@keyframes freyaSlideXReverse {
+  0% {
+    transform: translate3d(135%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-35%, 0, 0);
+  }
+}
+
+@keyframes freyaSpinSlow {
+  from {
+    transform: translate3d(-50%, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0) rotate(360deg);
+  }
+}
+
+@keyframes freyaShimmerSweep {
+  0% {
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-20deg);
+  }
+}
+
+.freya-gpu-line {
+  will-change: transform;
+  animation: freyaSlideX 14s linear infinite;
+}
+
+.freya-gpu-line-slow {
+  will-change: transform;
+  animation: freyaSlideXReverse 19s linear infinite;
+}
+
+.freya-gpu-spin {
+  will-change: transform;
+  animation: freyaSpinSlow 46s linear infinite;
+}
+
+.freya-gpu-shimmer {
+  will-change: transform;
+  animation: freyaShimmerSweep 3.4s ease-in-out infinite;
+}
+
+/* Subtle prose styling for Arabic Markdown responses */
+.freya-markdown {
+  line-height: 1.85;
+  color: #0f172a;
+}
+
+html.dark .freya-markdown {
+  color: #e2e8f0;
+}
+
+.freya-markdown h1,
+.freya-markdown h2,
+.freya-markdown h3 {
+  font-weight: 700;
+  color: #0369a1;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+html.dark .freya-markdown h1,
+html.dark .freya-markdown h2,
+html.dark .freya-markdown h3 {
+  color: #38bdf8;
+}
+
+.freya-markdown h2 {
+  font-size: 1.1rem;
+}
+
+.freya-markdown h3 {
+  font-size: 1rem;
+}
+
+.freya-markdown p {
+  margin-bottom: 0.65rem;
+}
+
+.freya-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.freya-markdown ul,
+.freya-markdown ol {
+  padding-inline-start: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.freya-markdown ul {
+  list-style-type: disc;
+}
+
+.freya-markdown ol {
+  list-style-type: decimal;
+}
+
+.freya-markdown li {
+  margin-bottom: 0.3rem;
+}
+
+.freya-markdown a {
+  color: #0284c7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+html.dark .freya-markdown a {
+  color: #7dd3fc;
+}
+
+.freya-markdown strong {
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+html.dark .freya-markdown strong {
+  color: #bae6fd;
+}
+
+.freya-markdown code {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.88em;
+  direction: ltr;
+  display: inline-block;
+}
+
+html.dark .freya-markdown code {
+  background-color: #132a47;
+  color: #7dd3fc;
+}
+
+.freya-markdown pre {
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  direction: ltr;
+  text-align: left;
+}
+
+html.dark .freya-markdown pre {
+  background-color: #071324;
+  border-color: #1e3a5f;
+}
+
+.freya-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.freya-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.freya-markdown th,
+.freya-markdown td {
+  border: 1px solid #bae6fd;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+html.dark .freya-markdown th,
+html.dark .freya-markdown td {
+  border-color: #1e3a5f;
+}
+
+.freya-markdown th {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+  font-weight: 700;
+}
+
+html.dark .freya-markdown th {
+  background-color: #0e2440;
+  color: #bae6fd;
+}
+
+.freya-markdown blockquote {
+  border: 1px solid #bae6fd;
+  background-color: #f0f9ff;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  color: #0c4a6e;
+}
+
+html.dark .freya-markdown blockquote {
+  border-color: #1e3a5f;
+  background-color: #0b1e36;
+  color: #bae6fd;
+}
+
+/* Soft glow micro-interactions around composer & primary controls */
+.freya-glow-box {
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.freya-glow-box:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(14, 165, 233, 0.14),
+    0 8px 24px rgba(14, 165, 233, 0.12);
+}
+
+.freya-glow-btn {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.freya-glow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.22);
+}
+
+@media print {
+  aside,
+  header,
+  .freya-no-print {
+    display: none !important;
+  }
+
+  body,
+  .freya-workspace-bg {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

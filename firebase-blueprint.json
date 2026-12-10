@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private Iraqi citizen or student user profile tied to Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User full name from Google profile."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "User Gmail address."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL."
+        },
+        "userRole": {
+          "type": "string",
+          "enum": ["citizen", "student", "both"],
+          "description": "Primary guide preference."
+        },
+        "studyStage": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional school grade or Iraqi governorate."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "userRole", "createdAt", "updatedAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A persistent conversation thread between a user and Freya.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Short Arabic title of the conversation."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "government", "laws", "curriculum", "analysis"],
+          "description": "Guide domain category."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Short preview of the latest message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in the thread."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned to the top of the sidebar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last activity server timestamp."
+        }
+      },
+      "required": ["userId", "title", "category", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a user's Freya chat session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase UID."
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent ChatSession document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message sender role."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000,
+          "description": "Markdown Arabic/English message content."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "government", "laws", "curriculum", "analysis"],
+          "description": "Domain context at time of message."
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional uploaded document or image filename."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Optional list of up to 8 grounding web citations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Message creation server timestamp."
+        }
+      },
+      "required": ["userId", "chatId", "role", "content", "category", "createdAt"]
+    },
+    "SavedGuide": {
+      "title": "SavedGuide",
+      "description": "Bookmarked answer, checklist, or curriculum summary saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Title of the saved guide."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24000,
+          "description": "Full saved markdown answer."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "government", "laws", "curriculum", "analysis"],
+          "description": "Guide domain category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Bookmark creation server timestamp."
+        }
+      },
+      "required": ["userId", "title", "content", "category", "createdAt"]
+    },
+    "SharedChatSnapshot": {
+      "title": "SharedChatSnapshot",
+      "description": "Public read-only snapshot of a Freya conversation accessible by share ID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Creator Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Conversation title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "government", "laws", "curriculum", "analysis"],
+          "description": "Guide domain category."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name shown on shared view."
+        },
+        "messages": {
+          "type": "array",
+          "description": "Up to 100 read-only messages included in the shared snapshot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Share creation server timestamp."
+        }
+      },
+      "required": ["ownerId", "title", "category", "authorName", "messages", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing Google account metadata and role preference."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User's private Freya conversation sessions."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a specific Freya conversation session."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/SavedGuide" },
+      "description": "User's saved government guides, legal summaries, and school curriculum notes."
+    },
+    "/sharedChats/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedChatSnapshot" },
+      "description": "Read-only conversation snapshots shared via unique unguessable link."
+    }
+  }
+}
